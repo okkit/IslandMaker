@@ -27,7 +27,7 @@ public class CellButton extends JButton{
 	
 	public void wasClicked() {
 		solid = !solid;
-		setSolid(solid);
+		paintSolid(solid);
 	}
 	
 	public void setIsland(int island) {
@@ -36,13 +36,14 @@ public class CellButton extends JButton{
 	}
 
 	public void reset() {
-		setSolid(false);
+		paintSolid(false);
+		solid = false;
 		island = -1;
 		setEnabled(true);
 		setText(null);
 	}
 
-	private void setSolid(boolean solid) {
+	private void paintSolid(boolean solid) {
 		setBackground(solid ? Color.BLACK : Color.WHITE);
 	}
 }
