@@ -72,7 +72,7 @@ public class CellButton extends JButton {
 	 */
 	public void wasClicked() {
 		solid = !solid;
-		setSolid(solid);
+		paintSolid(solid);
 	}
 
 	/**
@@ -90,9 +90,10 @@ public class CellButton extends JButton {
 	 * Setzt die Zuordnung der Zelle und die Darstellung auf den initialen Zustand
 	 * zurück.
 	 */
-	public void reset() {
-		setSolid(false);
+	public void reset() {	
+		solid = false;
 		setEnabled(true);
+		paintSolid(false);
 		setText(null);
 	}
 
@@ -104,7 +105,7 @@ public class CellButton extends JButton {
 	 *
 	 * @param solid true für Land, false für Wasser
 	 */
-	private void setSolid(boolean solid) {
+	private void paintSolid(boolean solid) {
 		setBackground(solid ? COLOR_LAND : COLOR_WATER);
 	}
 }

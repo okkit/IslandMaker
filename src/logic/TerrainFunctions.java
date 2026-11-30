@@ -43,8 +43,9 @@ public abstract class TerrainFunctions {
 	public static BiConsumer<List<CellButton>, List<Cell>> extractSolidCells = (buttons, cells) -> {
 		
 		for (CellButton b : buttons) {
-			if (b.solid)
+			if (b.solid) {
 				cells.add(new Cell(b.i, b.j));
+			}
 		}
 	};
 
