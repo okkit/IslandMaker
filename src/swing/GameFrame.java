@@ -10,8 +10,11 @@ public class GameFrame extends JFrame{
 		super("Inseln");
 		
 		setBounds(2000, 100, 600, 640);
+//		setLocation(2000, 100);
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		add(new TerrainPanel());
+		pack();
+		setLocationRelativeTo(null);
 		setVisible(true);
 	}
 	

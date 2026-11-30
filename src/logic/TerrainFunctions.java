@@ -1,39 +1,77 @@
 package logic;
 
+import java.util.ArrayDeque;
 import java.util.List;
+import java.util.Queue;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import swing.CellButton;
 
-
+/**
+ * Stellt Funktionen zur Identifizierung und Markierung zusammenhängender Inseln
+ * einer Terrain-Matrix bereit.
+ */
 public abstract class TerrainFunctions {
 
-	public static void neighborsMaker(List<Cell> cells) {
-		int count = 0;
-		for (Cell c1 : cells) {
-			if (c1.isMarked())
-				continue;
-			if (!marker(cells, c1)) {
-				c1.markWith(++count);
+	/**
+	 * Identifiziert und markiert zusammenhängende Inseln. Alle Zellen einer Insel
+	 * erhalten denselben Markierungswert.
+	 *
+	 * @param cells Liste aller Landzellen
+	 * @return Anzahl der identifizierten Inseln
+	 */
+	public static int markNeighbors(List<Cell> cells) {
+
+		cells.forEach(Cell::deMark);
+
+		int islandNumber = 0;
+
+		for (Cell cell : cells) {
+			if (cell.isNotMarked()) {
+				inheritNeighborMarker(cells, cell, ++islandNumber);
 			}
 		}
+
+		return islandNumber;
 	}
-	
-	public static BiConsumer<List<CellButton>, List<Cell>> marker = (buttons, cells) -> {
+
+	/**
+	 * Überträgt die als Land gekennzeichneten grafischen Terrain-Zellen in eine
+	 * Liste von Cell-Objekten.
+	 */
+	public static BiConsumer<List<CellButton>, List<Cell>> extractSolidCells = (buttons, cells) -> {
+		
 		for (CellButton b : buttons) {
 			if (b.solid)
 				cells.add(new Cell(b.i, b.j));
 		}
 	};
-	
-	private static boolean marker(List<Cell> cells, Cell c1) {
-		for (Cell c2 : cells) {
-			if (c2.isMarked() && c2.isNeighbor.test(c1)) {
-				c1.markWith(c2.getMarker());
-				return true;
-			}
-		}
-		return false;
-	}
 
+	/**
+	 * Markiert alle direkt oder indirekt miteinander verbundenen Zellen einer Insel
+	 * mittels Breitensuche.
+	 *
+	 * @param cells  Liste aller Landzellen
+	 * @param start  Ausgangszelle der Insel
+	 * @param island gemeinsamer Markierungswert der Insel
+	 */
+	private static void inheritNeighborMarker(List<Cell> cells, Cell start, int island) {
+
+		Queue<Cell> queue = new ArrayDeque<>();
+
+		Consumer<Cell> markAndAdd = c -> {
+			c.markWith(island);
+			queue.add(c);
+		};
+
+		markAndAdd.accept(start);
+
+		while (!queue.isEmpty()) {
+
+			Cell current = queue.poll();
+
+			cells.stream().filter(current.isValidNeighbor).forEach(markAndAdd);
+		}
+	}
 }
