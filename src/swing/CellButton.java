@@ -21,7 +21,7 @@ import javax.swing.JButton;
 public class CellButton extends JButton {
 
 	private static final Color COLOR_LAND = new Color(139, 154, 91);
-	private static final Color COLOR_WATER = new Color(0, 48, 73);
+	private static final Color COLOR_WATER = new Color(34, 93, 134);
 
 	public int i; // Zeilenindex der Zelle innerhalb der Terrain-Matrix.
 	public int j; // Spaltenindex der Zelle innerhalb der Terrain-Matrix.
@@ -81,7 +81,7 @@ public class CellButton extends JButton {
 	 *
 	 * @param island Nummer der zugeordneten Insel
 	 */
-	public void setIsland(int island) {
+	public void setAsBelongsToIsland(int island) {
 		this.island = island;
 		setText("" + island);
 	}
@@ -94,7 +94,6 @@ public class CellButton extends JButton {
 		solid = false;
 		setEnabled(true);
 		paintSolid(false);
-		setText(null);
 	}
 
 	/**

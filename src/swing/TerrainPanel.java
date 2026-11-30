@@ -14,16 +14,12 @@ import logic.TerrainFunctions;
 /**
  * Repräsentiert die grafische Oberfläche zur Erstellung und Identifizierung
  * zusammenhängender Inseln innerhalb einer zweidimensionalen Terrain-Matrix.
+ * 
+ * Die einzelnen Terrain-Zellen werden durch CellButton-Objekte repräsentiert
+ * und mithilfe eines GridLayout} angeordnet.
  *
- * <p>
- * Die einzelnen Terrain-Zellen werden durch {@link CellButton}-Objekte
- * repräsentiert und mithilfe eines {@link GridLayout} angeordnet.
- * </p>
- *
- * <p>
  * Die fachliche Verarbeitung der Terrain-Daten erfolgt durch die Klasse
- * {@link TerrainFunctions}.
- * </p>
+ * TerrainFunctions}.
  *
  * @see CellButton
  * @see TerrainFunctions
@@ -31,26 +27,10 @@ import logic.TerrainFunctions;
 public class TerrainPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-
-	/**
-	 * Vorgesehene Größe einer Terrain-Zelle in Pixeln.
-	 */
-	private static final int DIM = 50;
-
-	/**
-	 * Initiale Anzahl der Terrain-Zeilen.
-	 */
-	private static final int DEFAULT_ROWS = 10;
-
-	/**
-	 * Initiale Anzahl der Terrain-Spalten.
-	 */
-	private static final int DEFAULT_COLS = 10;
-
-	/**
-	 * Liste aller grafischen Zellen des Terrains.
-	 */
-	private final List<CellButton> buttons = new ArrayList<>();
+	private static final int DIM = 50; // Vorgesehene Größe einer Terrain-Zelle in Pixeln.
+	private static final int DEFAULT_ROWS = 10; // Initiale Anzahl der Terrain-Zeilen.
+	private static final int DEFAULT_COLS = 10; // Initiale Anzahl der Terrain-Spalten.
+	private final List<CellButton> buttons = new ArrayList<>(); // Liste aller grafischen Zellen des Terrains.
 
 	/**
 	 * Erzeugt ein TerrainPanel mit den standardmäßig vorgesehenen Dimensionen.
@@ -62,26 +42,22 @@ public class TerrainPanel extends JPanel {
 	/**
 	 * Erstellt eine neue Terrain-Matrix mit den angegebenen Dimensionen sowie den
 	 * zugehörigen Steuerelementen.
-	 *
-	 * <p>
+	 * 
 	 * Ein bereits vorhandenes Terrain wird vollständig entfernt. Anschließend
 	 * werden das Layout und die grafischen Komponenten neu aufgebaut.
-	 * </p>
-	 *
+	 * 
 	 * @param rows Anzahl der Terrain-Zeilen
 	 * @param cols Anzahl der Terrain-Spalten
 	 * @throws IllegalArgumentException wenn eine Dimension kleiner als eins ist
 	 */
 	public void createTerrain(int rows, int cols) {
 
-		if (rows < 1 || cols < 1) {
+		if (rows < 1 || cols < 1)
 			throw new IllegalArgumentException("Terrain dimensions must be positive.");
-		}
 
-		clearTerrain();
+		buttons.forEach(CellButton::reset);
 
 		setLayout(new GridLayout(0, cols));
-
 		createCellButtons(rows, cols);
 		createControlButtons();
 
@@ -93,11 +69,9 @@ public class TerrainPanel extends JPanel {
 
 	/**
 	 * Erzeugt die grafischen Zellen des Terrains.
-	 *
-	 * <p>
+	 * 
 	 * Jede Zelle erhält ihre Positionsindizes und wird sowohl dem Panel als auch
 	 * der Liste der Terrain-Zellen hinzugefügt.
-	 * </p>
 	 *
 	 * @param rows Anzahl der Zeilen
 	 * @param cols Anzahl der Spalten
@@ -108,7 +82,6 @@ public class TerrainPanel extends JPanel {
 			for (int j = 0; j < cols; j++) {
 
 				CellButton button = new CellButton(i, j);
-
 				buttons.add(button);
 				add(button);
 			}
@@ -125,7 +98,7 @@ public class TerrainPanel extends JPanel {
 	}
 
 	/**
-	 * Erstellt die Schaltfläche zur Identifizierung zusammenhängender Inseln.
+	 * Erstellt den Button zur Identifizierung zusammenhängender Inseln.
 	 *
 	 * @see #identifyIslands()
 	 */
@@ -141,7 +114,7 @@ public class TerrainPanel extends JPanel {
 	}
 
 	/**
-	 * Erstellt die Schaltfläche zum Zurücksetzen des Terrains.
+	 * Erstellt den Button zum Zurücksetzen des Terrains.
 	 *
 	 * @see #resetTerrain()
 	 */
@@ -151,37 +124,19 @@ public class TerrainPanel extends JPanel {
 
 		button.setIcon(new ImageIcon("reset.png"));
 		button.setToolTipText("Terrain zurücksetzen");
-		button.addActionListener(_ -> resetTerrain());
+		button.addActionListener(_ -> buttons.forEach(CellButton::reset));
 
 		add(button);
 	}
 
 	/**
-	 * Setzt sämtliche Terrain-Zellen in ihren Ausgangszustand zurück und aktiviert
-	 * sie erneut.
-	 *
-	 * @see CellButton#reset()
-	 */
-	private void resetTerrain() {
-
-		buttons.forEach(CellButton::reset);
-
-		buttons.forEach(button -> button.setEnabled(true));
-	}
-
-	/**
 	 * Identifiziert zusammenhängende Inseln innerhalb des aktuellen Terrains.
 	 *
-	 * <p>
-	 * Die Verarbeitung umfasst folgende Schritte:
-	 * </p>
-	 *
-	 * <ol>
-	 * <li>Deaktivieren der Terrain-Zellen.</li>
-	 * <li>Extrahieren der Landzellen.</li>
-	 * <li>Identifizieren zusammenhängender Inseln.</li>
-	 * <li>Übertragen der Inselmarkierungen auf die grafischen Terrain-Zellen.</li>
-	 * </ol>
+	 * Die Verarbeitung umfasst folgende Schritte: <br>
+	 * Deaktivieren der Terrain-Zellen.<br>
+	 * Extrahieren der Landzellen.<br>
+	 * Identifizieren zusammenhängender Inseln.<br>
+	 * Übertragen der Inselmarkierungen auf die grafischen Terrain-Zellen.<br>
 	 *
 	 * @see TerrainFunctions#extractSolidCells
 	 * @see TerrainFunctions#markNeighbors(List)
@@ -190,13 +145,9 @@ public class TerrainPanel extends JPanel {
 	private void identifyIslands() {
 
 		buttons.forEach(button -> button.setEnabled(false));
-
 		List<Cell> cells = new ArrayList<>();
-
 		TerrainFunctions.extractSolidCells.accept(buttons, cells);
-
 		TerrainFunctions.markNeighbors(cells);
-
 		displayIslands(cells);
 	}
 
@@ -209,12 +160,9 @@ public class TerrainPanel extends JPanel {
 	private void displayIslands(List<Cell> cells) {
 
 		for (Cell cell : cells) {
-
 			CellButton button = getCellButtonAt(cell.i, cell.j);
-
-			if (button != null) {
-				button.setIsland(cell.getMarker());
-			}
+			if (button != null)
+				button.setAsBelongsToIsland(cell.getMarker());
 		}
 	}
 
@@ -223,20 +171,10 @@ public class TerrainPanel extends JPanel {
 	 *
 	 * @param row Zeilenindex der gesuchten Zelle
 	 * @param col Spaltenindex der gesuchten Zelle
-	 * @return die gesuchte Terrain-Zelle oder {@code null}, wenn keine
-	 *         entsprechende Zelle existiert
+	 * @return die gesuchte Terrain-Zelle oder null, wenn keine entsprechende Zelle
+	 *         existiert
 	 */
 	private CellButton getCellButtonAt(int row, int col) {
-
 		return buttons.stream().filter(b -> b.i == row && b.j == col).findFirst().orElse(null);
-	}
-
-	/**
-	 * Entfernt sämtliche grafischen Komponenten aus dem Panel und leert die Liste
-	 * der Terrain-Zellen.
-	 */
-	private void clearTerrain() {
-		removeAll();
-		buttons.clear();
 	}
 }

@@ -1,6 +1,9 @@
 package swing;
 
+import java.awt.Color;
+
 import javax.swing.JFrame;
+import javax.swing.UIManager;
 
 public class GameFrame extends JFrame{
 	
@@ -15,6 +18,7 @@ public class GameFrame extends JFrame{
 		add(new TerrainPanel());
 		pack();
 		setLocationRelativeTo(null);
+		UIManager.put("Button.disabledText", Color.BLACK);
 		setVisible(true);
 	}
 	

@@ -88,7 +88,7 @@ public class TerrainPanelOne extends JPanel {
 		for (Cell cell : cells) {
 			CellButton cb = getButtonAt(cell.i, cell.j);
 			if (cb != null)
-				cb.setIsland(cell.getMarker());
+				cb.setAsBelongsToIsland(cell.getMarker());
 		}
 	}
 
