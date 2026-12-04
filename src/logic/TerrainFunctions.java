@@ -1,8 +1,7 @@
 package logic;
 
-import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Queue;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -15,11 +14,11 @@ import swing.CellButton;
 public abstract class TerrainFunctions {
 
 	/**
-	 * Identifiziert und markiert zusammenhängende Inseln. Alle Zellen einer Insel
-	 * erhalten denselben Markierungswert.
+	 * Identifiziert und markiert(!) zusammenhängende Inseln. <br>
+	 * Alle Zellen einer Insel erhalten als Markierung die Nummer der Insel.
 	 *
 	 * @param cells Liste aller Landzellen
-	 * @return Anzahl der identifizierten Inseln
+	 * @return Gesamtzahl der identifizierten Inseln
 	 */
 	public static int markNeighbors(List<Cell> cells) {
 
@@ -41,7 +40,7 @@ public abstract class TerrainFunctions {
 	 * Liste von Cell-Objekten.
 	 */
 	public static BiConsumer<List<CellButton>, List<Cell>> extractSolidCells = (buttons, cells) -> {
-		
+
 		for (CellButton b : buttons) {
 			if (b.solid) {
 				cells.add(new Cell(b.i, b.j));
@@ -55,22 +54,22 @@ public abstract class TerrainFunctions {
 	 *
 	 * @param cells  Liste aller Landzellen
 	 * @param start  Ausgangszelle der Insel
-	 * @param island gemeinsamer Markierungswert der Insel
+	 * @param island nummer der aktuel gefundenen Insel
 	 */
 	private static void inheritNeighborMarker(List<Cell> cells, Cell start, int island) {
 
-		Queue<Cell> queue = new ArrayDeque<>();
+		List<Cell> neighbors = new ArrayList<>();
 
 		Consumer<Cell> markAndAdd = c -> {
 			c.markWith(island);
-			queue.add(c);
+			neighbors.add(c);
 		};
 
 		markAndAdd.accept(start);
 
-		while (!queue.isEmpty()) {
+		while (!neighbors.isEmpty()) {
 
-			Cell current = queue.poll();
+			Cell current = neighbors.remove(0);
 
 			cells.stream().filter(current.isValidNeighbor).forEach(markAndAdd);
 		}

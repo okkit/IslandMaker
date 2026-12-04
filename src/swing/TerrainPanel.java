@@ -43,22 +43,21 @@ public class TerrainPanel extends JPanel {
 	 * Erstellt eine neue Terrain-Matrix mit den angegebenen Dimensionen sowie den
 	 * zugehörigen Steuerelementen.
 	 * 
-	 * Ein bereits vorhandenes Terrain wird vollständig entfernt. Anschließend
-	 * werden das Layout und die grafischen Komponenten neu aufgebaut.
+	 * Alle Zellen-Buttons werden entfernt. Anschließend werden das Layout und die
+	 * grafischen Komponenten neu aufgebaut.
 	 * 
 	 * @param rows Anzahl der Terrain-Zeilen
 	 * @param cols Anzahl der Terrain-Spalten
-	 * @throws IllegalArgumentException wenn eine Dimension kleiner als eins ist
 	 */
 	public void createTerrain(int rows, int cols) {
 
-		if (rows < 1 || cols < 1)
-			throw new IllegalArgumentException("Terrain dimensions must be positive.");
-
-		buttons.forEach(CellButton::reset);
-
 		setLayout(new GridLayout(0, cols));
-		createCellButtons(rows, cols);
+		if (buttons.size() == 0) {
+			createCellButtons(rows, cols);
+		}
+		else {
+			buttons.forEach(CellButton::reset);
+		}
 		createControlButtons();
 
 		setPreferredSize(new java.awt.Dimension(cols * DIM, (rows + (cols == 1 ? 2 : 1)) * DIM));
@@ -70,8 +69,8 @@ public class TerrainPanel extends JPanel {
 	/**
 	 * Erzeugt die grafischen Zellen des Terrains.
 	 * 
-	 * Jede Zelle erhält ihre Positionsindizes und wird sowohl dem Panel als auch
-	 * der Liste der Terrain-Zellen hinzugefügt.
+	 * Jeder Zellenbutton erhält ihre Positionsindizes und wird sowohl dem Panel als
+	 * auch der Liste der Terrain-Zellen hinzugefügt.
 	 *
 	 * @param rows Anzahl der Zeilen
 	 * @param cols Anzahl der Spalten
@@ -89,8 +88,8 @@ public class TerrainPanel extends JPanel {
 	}
 
 	/**
-	 * Erstellt die Steuerelemente zur Identifizierung von Inseln und zum
-	 * Zurücksetzen des Terrains.
+	 * Erstellt die Buttons zum Markieren als Inseln und Buttons zum Zurücksetzen
+	 * des Terrains.
 	 */
 	private void createControlButtons() {
 		createCalculateButton();
@@ -98,7 +97,7 @@ public class TerrainPanel extends JPanel {
 	}
 
 	/**
-	 * Erstellt den Button zur Identifizierung zusammenhängender Inseln.
+	 * Erstellt den Button zur Berechnung zusammenhängender Inseln.
 	 *
 	 * @see #identifyIslands()
 	 */
@@ -136,7 +135,7 @@ public class TerrainPanel extends JPanel {
 	 * Deaktivieren der Terrain-Zellen.<br>
 	 * Extrahieren der Landzellen.<br>
 	 * Identifizieren zusammenhängender Inseln.<br>
-	 * Übertragen der Inselmarkierungen auf die grafischen Terrain-Zellen.<br>
+	 * Übertragen der Inselmarkierungen auf die Button-Zellen.<br>
 	 *
 	 * @see TerrainFunctions#extractSolidCells
 	 * @see TerrainFunctions#markNeighbors(List)
@@ -152,8 +151,8 @@ public class TerrainPanel extends JPanel {
 	}
 
 	/**
-	 * Überträgt die Markierungswerte der identifizierten Inseln auf die
-	 * entsprechenden grafischen Zellen.
+	 * Überträgt die Markierungswerte (Inselnummer) der identifizierten Inseln auf
+	 * die entsprechenden grafischen Zellen.
 	 *
 	 * @param cells Liste der markierten Landzellen
 	 */
@@ -167,7 +166,7 @@ public class TerrainPanel extends JPanel {
 	}
 
 	/**
-	 * Sucht eine grafische Terrain-Zelle anhand ihrer Positionsindizes.
+	 * Liefert einen Zellenbutton anhand seiner Positionsindizes.
 	 *
 	 * @param row Zeilenindex der gesuchten Zelle
 	 * @param col Spaltenindex der gesuchten Zelle

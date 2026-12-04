@@ -35,6 +35,7 @@ public class Cell {
 	 * übergebene Zelle unmittelbar westlich, östlich, nördlich etc. dieser Zelle
 	 * (der Instanz this) befindet.
 	 */
+//	boolean west (Cell c){return j == c.j && i - 1 == c.i}
 	Predicate<Cell> west = c -> j == c.j && i - 1 == c.i;
 	Predicate<Cell> east = c -> j == c.j && i + 1 == c.i;
 	Predicate<Cell> north = c -> i == c.i && j - 1 == c.j;
